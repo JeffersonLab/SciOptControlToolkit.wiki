@@ -3,6 +3,14 @@ The framework is designed to be composable and easy to add new agents and enviro
 We use a registration mechanism to allow users and developers to easily add or use new components.
 ## Drivers
 The driver is the main execution code that runs the optimization code. 
+The current continuous driver, ``drivers/run_continuous.py``, take the following parameters:
+*``--index``: Index for tracking (default=0)
+*``--nepisodes``: Number of episodes (default=1000)
+*``--nsteps``: Number of steps (default=-1 --> use environment default)
+*``--agent``: Agent used for RL (default='KerasTD3-v0')
+*``--env``: Environment used for RL (default='HalfCheetah-v4')
+*``--logdir``: Directory to save results (default='None')
+
 ## Agents
 The agent classes inherits for the ``agent_core.py`` class which defines the required function to interoperate with the drivers.
 Default configuration for agents are located in ``cfgs/<agent_id>``
