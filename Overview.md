@@ -1,3 +1,18 @@
+# Framework
+## Drivers
+## Agents
+## Environments
+
+# Monitoring
+The current code leverage [tensorboard](https://www.tensorflow.org/tensorboard/get_started) to monitor the training process.
+This currently include key learning parameters in the TD3 agent and the driver.
+Examples include:
+* Actor loss
+* Critic losses
+* Actions
+* Reward
+``tensorboard --logdir ./results/``
+
 # Example application execution
 
 ## Circle Optimization Problem
