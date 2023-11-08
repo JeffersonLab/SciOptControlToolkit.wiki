@@ -15,7 +15,7 @@ The current continuous driver, ``drivers/run_continuous.py``, take the following
 * ``--logdir``: Directory to save results (default='None')
 
 ## Agents
-The agent classes inherits for the ``agent_core.py`` class which defines the required function to interoperate with the drivers.
+The agent classes inherits for the ``core/agent_core.py`` class which defines the required function to interoperate with the drivers.
 Default configuration for agents are located in ``cfgs/<agent_id>``
 Current agents algorithms include:
 * KerasDQN-v0 (discrete actions space)
