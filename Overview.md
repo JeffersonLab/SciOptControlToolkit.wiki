@@ -2,6 +2,8 @@
 The framework is designed to be composable and easy to add new agents and environments.
 We use a registration mechanism to allow users and developers to easily add or use new components.
 Registered components can be found in ``<component>/__init.py`` files throughout the repository.
+We use the ``logging`` package to refine the verbosity level from the jobs.
+We liberally use ``asserts`` in the code therefore we recommend using ``python -O`` when running longer jobs.  
 
 ## Drivers
 The driver is the main execution code that runs the optimization code. 
