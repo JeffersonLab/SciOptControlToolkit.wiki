@@ -4,12 +4,13 @@ We use a registration mechanism to allow users and developers to easily add or u
 ## Drivers
 The driver is the main execution code that runs the optimization code. 
 The current continuous driver, ``drivers/run_continuous.py``, take the following parameters:
-*``--index``: Index for tracking (default=0)
-*``--nepisodes``: Number of episodes (default=1000)
-*``--nsteps``: Number of steps (default=-1 --> use environment default)
-*``--agent``: Agent used for RL (default='KerasTD3-v0')
-*``--env``: Environment used for RL (default='HalfCheetah-v4')
-*``--logdir``: Directory to save results (default='None')
+
+* ``--index``: Index for tracking (default=0)
+* ``--nepisodes``: Number of episodes (default=1000)
+* ``--nsteps``: Number of steps (default=-1 --> use environment default)
+* ``--agent``: Agent used for RL (default='KerasTD3-v0')
+* ``--env``: Environment used for RL (default='HalfCheetah-v4')
+* ``--logdir``: Directory to save results (default='None')
 
 ## Agents
 The agent classes inherits for the ``agent_core.py`` class which defines the required function to interoperate with the drivers.
