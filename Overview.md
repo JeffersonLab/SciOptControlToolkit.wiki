@@ -1,7 +1,25 @@
 # Framework
+The framework is designed to be composable and easy to add new agents and environments.
+We use a registration mechanism to allow users and developers to easily add or use new components.
 ## Drivers
+The driver is the main execution code that runs the optimization code. 
 ## Agents
+The agent classes inherits for the ``agent_core.py`` class which defines the required function to interoperate with the drivers.
+Default configuration for agents are located in ``cfgs/<agent_id>``
+Current agents algorithms include:
+* KerasDQN-v0 (discrete actions space)
+* KerasTD3-v0 (continuous action space)
+
+
+A complete list can be found in:
+``agents/__init__.py``
 ## Environments
+The framework allows to use any existing system environment that is based on the gymnasium package.
+We provide some simple environments to illustrate some research projects, such as:
+* DnC2s-Circle2D-Statefull-v0
+* DnC2s-Circle2D-Stateless-v0
+A complete and up-to-date list can be found in:
+``envs/__init__.py``
 
 # Monitoring
 The current code leverage [tensorboard](https://www.tensorflow.org/tensorboard/get_started) to monitor the training process.
