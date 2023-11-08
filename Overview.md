@@ -18,8 +18,8 @@ The current continuous driver, ``drivers/run_continuous.py``, take the following
 The agent classes inherits for the ``core/agent_core.py`` class which defines the required function to interoperate with the drivers.
 Default configuration for agents are located in ``cfgs/<agent_id>``
 Current agents algorithms include:
-* KerasDQN-v0 (discrete actions space)
-* KerasTD3-v0 (continuous action space)
+* ``KerasDQN-v0`` (discrete actions space)
+* ``KerasTD3-v0`` (continuous action space)
 
 
 A complete list can be found in:
@@ -27,8 +27,8 @@ A complete list can be found in:
 ## Environments
 The framework allows to use any existing system environment that is based on the gymnasium package.
 We provide some simple environments to illustrate some research projects, such as:
-* DnC2s-Circle2D-Statefull-v0
-* DnC2s-Circle2D-Stateless-v0
+* ``DnC2s-Circle2D-Statefull-v0``
+* ``DnC2s-Circle2D-Stateless-v0``
 
 A complete and up-to-date list can be found in:
 ``envs/__init__.py``
@@ -37,11 +37,11 @@ A complete and up-to-date list can be found in:
 The current code leverage [tensorboard](https://www.tensorflow.org/tensorboard/get_started) to monitor the training process.
 This currently include key learning parameters in the TD3 agent and the driver.
 Examples include:
-* Actor loss: the loss values from the critic during training
-* Critic losses: the loss values from the critic during training
-* Actions: the actions from the policy during training (w/ noise)
-* Training Reward: provides the reward based on the policy during training (actions w/ noise)
-* Inference Reward: provides the reward from the policy from inference (actions w/o noise)
+* ``Actor loss``: the loss values from the critic during training
+* ``Critic losses``: the loss values from the critic during training
+* ``Actions``: the actions from the policy during training (w/ noise)
+* ``Training Reward``: provides the reward based on the policy during training (actions w/ noise)
+* ``Inference Reward``: provides the reward from the policy from inference (actions w/o noise)
 
 After executing the driver, run the following command to see the results from tensorboard:
 
