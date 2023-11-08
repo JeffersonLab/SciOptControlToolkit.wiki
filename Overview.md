@@ -37,10 +37,11 @@ A complete and up-to-date list can be found in:
 The current code leverage [tensorboard](https://www.tensorflow.org/tensorboard/get_started) to monitor the training process.
 This currently include key learning parameters in the TD3 agent and the driver.
 Examples include:
-* Actor loss
-* Critic losses
-* Actions
-* Reward
+* Actor loss: the loss values from the critic during training
+* Critic losses: the loss values from the critic during training
+* Actions: the actions from the policy during training (w/ noise)
+* Training Reward: provides the reward based on the policy during training (actions w/ noise)
+* Inference Reward: provides the reward from the policy from inference (actions w/o noise)
 
 After executing the driver, run the following command to see the results from tensorboard:
 
