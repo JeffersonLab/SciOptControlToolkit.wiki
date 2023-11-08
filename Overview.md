@@ -32,6 +32,7 @@ Examples include:
 * Reward
 
 After executing the driver, run the following command to see the results from tensorboard:
+
 ``tensorboard --logdir ./results/``
 
 # Example application execution
