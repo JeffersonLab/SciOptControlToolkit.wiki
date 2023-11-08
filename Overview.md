@@ -1,6 +1,8 @@
 # Framework
 The framework is designed to be composable and easy to add new agents and environments.
 We use a registration mechanism to allow users and developers to easily add or use new components.
+Registered components can be found in ``<component>/__init.py`` files throughout the repository.
+
 ## Drivers
 The driver is the main execution code that runs the optimization code. 
 The current continuous driver, ``drivers/run_continuous.py``, take the following parameters:
