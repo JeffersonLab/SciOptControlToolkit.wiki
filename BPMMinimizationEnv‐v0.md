@@ -3,7 +3,7 @@
 ## Overview
 `BPMMinimizationEnv` is a custom environment class for reinforcement learning, developed using the OpenAI Gym interface. It is designed to simulate the minimization of beam position monitor (BPM) readings in a beamline setup, using EPICS for control and monitoring.
 
-## Usage
+## EPICS Simulator
 
 This environment is designed to run with the EPICS simulator provided by Oak Ridge National Lab
 
@@ -11,11 +11,16 @@ Follow the installation process found here: [PyOrbit Virtual Accelerator](https:
 
 Once installed, place the following file in MEBT_bad.dat in the ./EPICS/ folder if available. This will provide the initial conditions required for the simulator.
 
-Run the simulator in a seperate terminal using the following command:
+Run the simulator in a separate terminal using the following command:
 
 ```
 python virtual_accelerator.py --debug --bunch MEBT_bad.dat --sequences MEBT
 ```
+
+## Example application execution
+
+### BPM Minimization Problem
+``python -O drivers/run_continuous.py --env BPMMinimizationEnv‐v0 --nepisodes 500 --nsteps 20``
 
 ## Methods
 
