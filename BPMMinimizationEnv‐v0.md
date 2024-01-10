@@ -1,5 +1,3 @@
-# BPMMinimizationEnv Documentation
-
 ## Overview
 `BPMMinimizationEnv` is a custom environment class for reinforcement learning, developed using the OpenAI Gym interface. It is designed to simulate the minimization of beam position monitor (BPM) readings in a beamline setup, using EPICS for control and monitoring.
 
