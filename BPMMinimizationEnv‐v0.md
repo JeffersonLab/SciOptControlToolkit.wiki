@@ -22,6 +22,8 @@ python virtual_accelerator.py --debug --bunch MEBT_bad.dat --sequences MEBT
 ### BPM Minimization Problem
 ``python -O drivers/run_continuous.py --env BPMMinimizationEnv‐v0 --nepisodes 500 --nsteps 20``
 
+Please refer back to the [SciOptControlToolkit Overview](https://github.com/JeffersonLab/SciOptControlToolkit/wiki/Overview) for more detailed instructions.
+
 ## Methods
 
 ### `__init__(self)`
