@@ -3,33 +3,18 @@
 ## Overview
 `BPMMinimizationEnv` is a custom environment class for reinforcement learning, developed using the OpenAI Gym interface. It is designed to simulate the minimization of beam position monitor (BPM) readings in a beamline setup, using EPICS for control and monitoring.
 
-## Test Usage
+## Usage
 
-To integrate `BPMMinimizationEnv` into your project:
+This environment is designed to run with the EPICS simulator provided by Oak Ridge National Lab
 
-```python
-from BPMMinimizationEnv import BPMMinimizationEnv
+Follow the installation process found here: [PyOrbit Virtual Accelerator](https://github.com/PyORBIT-Collaboration/virtual-accelerator/tree/main)
+
+Once installed, place the following file in MEBT_bad.dat in the ./EPICS/ folder if available. This will provide the initial conditions required for the simulator.
+
+Run the simulator in a seperate terminal using the following command:
+
 ```
-
-Create an instance of the environment and use it with the standard OpenAI Gym interface:
-
-```python
-env = BPMMinimizationEnv()
-state = env.reset()
-for _ in range(100):
-    action = env.action_space.sample()
-    state, reward, done, info = env.step(action)
-env.close()
-```
-
-In this case, the action is randomly sampled from the environment. 
-Shown below, a custom function can be placed here to generate actions.
-
-```python
-for _ in range(100):
-    action = your_custom_action_function()
-    state, reward, done, info = env.step(action)
-env.close()
+python virtual_accelerator.py --debug --bunch MEBT_bad.dat --sequences MEBT
 ```
 
 ## Methods
@@ -60,6 +45,53 @@ The action space is a 12-dimensional Box space (ranging from 0 to 1), representi
 
 ## Observation Space
 The observation space is a 24-dimensional Box space, combining the current corrector positions with BPM readings.
+
+## Reward Mechanism
+
+### Overview
+In `BPMMinimizationEnv`, the reward is calculated based on the BPM (Beam Position Monitor) readings, which represent the beam alignment in a particle accelerator or similar system. The goal is to minimize these readings, indicating better alignment.
+
+### Calculation
+The reward is computed at each step of the environment and is designed to encourage the minimization of BPM readings. It is calculated as follows:
+
+```python
+reward = -1 * np.mean(bpm_readings**2)
+```
+
+Here, `bpm_readings` is an array containing the current readings from all BPMs. The reward is the negative of the mean of the squared readings. This formulation ensures that the reward is higher (less negative) when the BPM readings are closer to zero, thus encouraging the agent to minimize these readings.
+
+### Design Implications
+With this reward structure, the reinforcement learning agent is incentivized to find actions (corrector adjustments) that lead to the lowest possible BPM readings, aligning with the primary objective of the environment – to minimize beam deviations.
+
+
+## Test Usage
+
+To integrate `BPMMinimizationEnv` into your project:
+
+```python
+from BPMMinimizationEnv import BPMMinimizationEnv
+```
+
+Create an instance of the environment and use it with the standard OpenAI Gym interface:
+
+```python
+env = BPMMinimizationEnv()
+state = env.reset()
+for _ in range(100):
+    action = env.action_space.sample()
+    state, reward, done, info = env.step(action)
+env.close()
+```
+
+In this case, the action is randomly sampled from the environment. 
+Shown below, a custom function can be placed here to generate actions.
+
+```python
+for _ in range(100):
+    action = your_custom_action_function()
+    state, reward, done, info = env.step(action)
+env.close()
+```
 
 ## Dependencies
 - `epics`: For interfacing with control systems.
