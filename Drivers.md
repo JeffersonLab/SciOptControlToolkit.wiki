@@ -42,3 +42,12 @@ To run the script, use the following command with the desired arguments:
 
 ```bash
 python rl_driver_script.py --agent [AGENT_ID] --env [ENV_ID] --nepisodes [NUM_EPISODES] --logdir [LOG_DIRECTORY] --inference [INFERENCE_FLAG]
+```
+
+## Inference Mode
+
+In this mode, the training will be skipped and inference of the model will take place in the specified environment. Be sure to have the path of the models you would like to test in the selected agents configuration files (load_model parameter).
+
+```bash
+python rl_driver_script.py --agent [AGENT_ID] --env [ENV_ID] --nepisodes [NUM_EPISODES] --logdir [LOG_DIRECTORY] --inference True
+```
