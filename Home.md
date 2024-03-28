@@ -46,7 +46,7 @@ We provide some simple environments to illustrate some research projects, such a
 * ``DnC2s-Circle2D-Statefull-v0``
 * ``DnC2s-Circle2D-Stateless-v0``
 
-A complete and up-to-date list can be found in:
+A complete and up-to-date list of custom environments can be found in:
 ``envs/__init__.py``
 
 Calling baseline gymnasium environments is available and can be done via the command line.
