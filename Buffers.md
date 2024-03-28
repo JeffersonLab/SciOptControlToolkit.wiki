@@ -1,38 +1,40 @@
-# Selecting Buffer:
+# Selecting the Replay Buffer
 
-## Via command line **(Overrides config file)**:
+## Command Line Overrides (Preferred)
 
-These will override what is present in the cfg files
-* ``--bsize`` Buffer size (default= In Config) 
-* ``--btype`` Buffer type (default= In Config) (ER-v0 / PER-v0)
+Specifying buffer size and type via command line arguments will override the settings in the configuration files:
 
-## Via agent config file:  **(ER-v0/PER-v0):**
- 
-* ``buffer_type`` Either ER-v0 or PER-v0
- 
-Defaulted to experience replay buffer
- 
-# Configuration Files:
- 
-**ER/PER** configuration variables
+- `--bsize`: Buffer size (default is as specified in the configuration file)
+- `--btype`: Buffer type (default is as specified in the configuration file), options are ER-v0 / PER-v0
 
-* ``buffer_capacity`` Default 1000000
+## Configuration via Agent Config File
 
- 
-**PER** has two versions which can be changed in the associated cfg files **(proportional/rank)**
- 
-* ``prioritization_type`` Either proportional or rank
-* ``alpha`` Depends on prioritization_type (0.6/0.7)
-* ``beta`` Depends on prioritization_type (0.4/0.5)
-* ``beta_increment`` Default 0.001
- 
-**Proportional** has default values of alpha: 0.6 and beta: 0.4 
+In the absence of command-line overrides, buffer settings can be specified in the agent's configuration file:
 
-**Rank** has default values of alpha: 0.7 and beta: 0.5
-  
-## Example script with new command line overrides:
+- `buffer_type`: Set to either ER-v0 or PER-v0. The default setting uses an experience replay buffer.
 
-` python -O drivers/run_continuous.py --agent KerasTD3-v0 --env HalfCheetah-v4 --btype PER-v0 --bsize 1000000 --nepisodes 1000 `
+# Configuration File Details
+
+## General Configuration for ER/PER
+
+- `buffer_capacity`: The capacity of the buffer, default is 1,000,000.
+
+## Specifics for PER
+
+For the Prioritized Experience Replay (PER), you can specify the prioritization scheme in the configuration files:
+
+- `prioritization_type`: Choose between `proportional` or `rank`.
+- `alpha`: The alpha value, which depends on the prioritization type (default 0.6 for proportional, 0.7 for rank).
+- `beta`: The beta value, also depending on the prioritization type (default 0.4 for proportional, 0.5 for rank).
+- `beta_increment`: The rate at which beta is increased, default is 0.001.
+
+## Examples
+
+Run the script with command line overrides for the buffer:
+
+```bash
+python -O drivers/run_continuous.py --agent KerasTD3-v0 --env HalfCheetah-v4 --btype PER-v0 --bsize 1000000 --nepisodes 1000
+```
 
 # Replay Buffer Base Class Documentation
 
