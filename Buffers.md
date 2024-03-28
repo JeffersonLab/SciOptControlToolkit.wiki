@@ -29,11 +29,9 @@ Defaulted to experience replay buffer
 **Proportional** has default values of alpha: 0.6 and beta: 0.4 
 
 **Rank** has default values of alpha: 0.7 and beta: 0.5
- 
-## Command Line Additions:
-
- 
- 
+  
 ### Example script with new command line overrides:
 
 ` python -O drivers/run_continuous.py --agent KerasTD3-v0 --env HalfCheetah-v4 --btype PER-v0 --bsize 1000000 --nepisodes 1000 `
+
+## Buffer Base Class
