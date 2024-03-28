@@ -1,5 +1,3 @@
-# Driver Script Documentation
-
 This driver script orchestrates the training and inference processes for reinforcement learning (RL) models using the Gymnasium framework and custom environments. It is designed to be versatile, supporting various agents, environments, and training configurations.
 
 ## Features
