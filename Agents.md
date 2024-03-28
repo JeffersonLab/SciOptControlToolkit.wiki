@@ -10,6 +10,34 @@ All agents will need the following configuration parameters:
 * ``--critic_model``: Critic model (default='critic_fcnn-v0')
 * ``--load_model``: Path to model files for retraining or inference (default='None')
 
+## Loading Model Example
+
+Loading models works by providing the path to the model directory in the cfg file of the desired agent.
+
+Using config as follows:
+
+`
+"load_model": "/PATH/TO/MODELS/",
+`
+
+The agent will then look in your path to models and search for the corresponding model files to load for each. 
+
+Ex. TD3 has 6 models
+1. actor_model
+2. target_actor
+3. critic_model1
+4. target_critic1
+5. critic_model2
+6. target_critic2
+
+This code searches for models in the directory that have the corresponding names (can have other appended information at the end `actor_model_epoch50_40.h5` will work as well as `actor_model.h5`) and will make sure it is in the .h5 format.
+
+DDPG has 4 models
+1. actor_model
+2. target_actor
+3. critic_model1
+4. target_critic1
+
 # Agent Base Class Documentation
 
 The `Agent` class serves as an abstract base class (ABC) for defining agents in reinforcement learning (RL) applications. An agent is an entity that interacts with an environment, making decisions based on its observations (states) to achieve certain goals, typically maximizing some notion of cumulative reward. This base class specifies the foundational structure and methods that any RL agent should implement.
