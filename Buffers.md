@@ -12,7 +12,7 @@ These will override what is present in the cfg files
  
 Defaulted to experience replay buffer
  
-# Config Files:
+# Configuration Files:
  
 **ER/PER** configuration variables
 
