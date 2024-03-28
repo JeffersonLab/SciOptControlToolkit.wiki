@@ -1,3 +1,14 @@
+# Agent Configuration File
+
+All agents will need the following configuration parameters:
+
+* ``--warmup_size``: Number of steps before training begins (default=2500)
+* ``--batch_size``: Batch size for training (default=2500)
+* ``--logdir``: Logging directory (default=./logs)
+* ``--buffer_type``: Buffer type (default='ER-v0')
+* ``--actor_model``: Actor model (default='actor_fcnn-v0')
+* ``--critic_model``: Critic model (default='critic_fcnn-v0')
+
 # Agent Base Class Documentation
 
 The `Agent` class serves as an abstract base class (ABC) for defining agents in reinforcement learning (RL) applications. An agent is an entity that interacts with an environment, making decisions based on its observations (states) to achieve certain goals, typically maximizing some notion of cumulative reward. This base class specifies the foundational structure and methods that any RL agent should implement.
