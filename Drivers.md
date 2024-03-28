@@ -4,7 +4,7 @@ This driver script orchestrates the training and inference processes for reinfor
 
 - **Flexible Environment Support**: Compatible with standard Gymnasium environments, custom environments, and PACEs environments if available.
 - **Configurable Agent and Buffer**: Allows specification of the agent type and experience replay buffer settings through command-line arguments or configuration files.
-- **Dynamic Logging and Model Saving**: Provides detailed logging of the training process and saves model configurations and states to facilitate reproducibility and analysis. Logs will default to `./results` from the directory where the command was sent and can be visualized via tensorboard.
+- **Dynamic Logging and Model Saving**: Provides detailed logging of the training process and saves model configurations and states to facilitate reproducibility and analysis. Logs and model checkpoints will default to `./results` from the directory where the command was sent and can be visualized via tensorboard.
 - **Inference Mode**: Supports running the agent in an inference-only mode to evaluate performance without further training.
 
 ## Key Components
