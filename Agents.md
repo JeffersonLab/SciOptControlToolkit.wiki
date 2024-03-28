@@ -8,6 +8,7 @@ All agents will need the following configuration parameters:
 * ``--buffer_type``: Buffer type (default='ER-v0')
 * ``--actor_model``: Actor model (default='actor_fcnn-v0')
 * ``--critic_model``: Critic model (default='critic_fcnn-v0')
+* ``--load_model``: Path to model files for retraining or inference (default='None')
 
 # Agent Base Class Documentation
 
