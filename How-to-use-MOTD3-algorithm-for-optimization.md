@@ -30,3 +30,7 @@ python mo_run_continuous.py --agent KerasMOTD3-v0 --env SCORE-MO-CEBAF-8D-VEC-v1
 ```
  python mo_run_continuous.py --agent KerasMOTD3-v0 --env SCORE-MO-CEBAF-8D-VEC-v1 --benchmark <benchmark_directory>
 ```
+
+## What results should I expect?
+- If you run the above command to run 8D env, you should see results similar to below figure at around 50K steps.
+<img width="576" height="432" alt="image" src="https://github.com/user-attachments/assets/10488b74-2313-4d46-a3e1-26be2d8d8194" />
